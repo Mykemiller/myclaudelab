@@ -55,6 +55,34 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e
 const me = () => S.learners.find(l => l.id === S.current) || null;
 const D = () => { const m = me(); if (!m) return null; return (S.data[m.id] = Object.assign(blankLearner(), S.data[m.id] || {})); };
 const guest = blankLearner();
+
+/* ---------------- account (MY-42: invite-only sign-in) ---------------- */
+// The middleware only lets signed-in students reach this page. /api/me says who they are.
+// Until MY-4 moves progress to Supabase, each account's progress stays in this browser under "u:<account id>".
+let ACCT = null;
+const acctId = () => (ACCT ? "u:" + ACCT.id : null);
+const isDirector = () => !!(ACCT && ACCT.role === "director");
+async function loadMe() {
+  try { const r = await fetch("/api/me", { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
+function adoptAccount() {
+  if (!ACCT) return;
+  const id = acctId();
+  let l = S.learners.find(x => x.id === id);
+  if (!l) { l = { id, name: ACCT.name, color: COLORS[S.learners.length % COLORS.length] }; S.learners.push(l); S.data[id] = Object.assign(blankLearner(), { seenWalk: true }); }
+  l.name = ACCT.name; S.current = id; S.claimed = S.claimed || {}; save();
+}
+const unclaimed = () => S.learners.filter(x => !String(x.id).startsWith("u:"));
+const offerClaim = () => !!(ACCT && !S.claimed[acctId()] && unclaimed().length);
+function claim(oldId) {
+  const id = acctId(), old = S.learners.find(x => x.id === oldId), mine = S.learners.find(x => x.id === id);
+  if (!old || !mine) return;
+  S.data[id] = Object.assign(blankLearner(), S.data[oldId] || {}, { seenWalk: true });
+  mine.color = old.color;
+  S.plants.forEach(p => { if (p.by === oldId) p.by = id; });
+  S.learners = S.learners.filter(x => x.id !== oldId); delete S.data[oldId];
+  S.claimed[id] = true; save();
+}
 const data = () => D() || guest;
 
 /* ---------------- progress & ranks ---------------- */
@@ -448,12 +476,39 @@ function openPlant(ctx) {
 
 /* ---------------- learners ---------------- */
 let afterJoin = null;
-function openJoin(then) {
-  afterJoin = typeof then === "function" ? then : null;
-  const used = S.learners.map(l => l.color); const free = COLORS.filter(c => !used.includes(c));
-  $("#learnerList").innerHTML = S.learners.map(l => `<div style="display:flex;gap:6px"><button class="learner" data-learner="${l.id}" aria-pressed="${l.id === S.current}"><span class="av" style="background:${l.color}">${esc(l.name[0].toUpperCase())}</span><span><b>${esc(l.name)}</b><small>${esc(rankInfo(Object.assign(blankLearner(), S.data[l.id] || {})).rank.name)} · ${stampCount(Object.assign(blankLearner(), S.data[l.id] || {}))} stamps</small></span></button><button class="iconbtn" data-rmlearner="${l.id}" aria-label="Remove ${esc(l.name)}">✕</button></div>`).join("");
-  $("#swatches").innerHTML = COLORS.map((c, i) => `<label><input type="radio" name="color" value="${c}" ${c === (free[0] || COLORS[0]) ? "checked" : ""} aria-label="Color ${i + 1}"><span style="background:${c}"></span></label>`).join("");
-  $("#joinDlg").showModal();
+function openJoin() {
+  const m = me();
+  $("#acctLine").textContent = ACCT ? `${ACCT.name} · ${ACCT.email}` : "Your account details couldn't be loaded. Try reloading the page.";
+  const offer = offerClaim();
+  $("#claimBox").hidden = !offer;
+  $("#learnerList").innerHTML = offer ? unclaimed().map(l => `<button class="learner" data-learner="${esc(l.id)}"><span class="av" style="background:${esc(l.color)}">${esc(String(l.name)[0].toUpperCase())}</span><span><b>${esc(l.name)}</b><small>${esc(rankInfo(Object.assign(blankLearner(), S.data[l.id] || {})).rank.name)} · ${stampCount(Object.assign(blankLearner(), S.data[l.id] || {}))} stamps</small></span></button>`).join("") : "";
+  const cur = m ? m.color : COLORS[0];
+  $("#swatches").innerHTML = COLORS.map((c, i) => `<label><input type="radio" name="color" value="${c}" ${c === cur ? "checked" : ""} aria-label="Color ${i + 1}"><span style="background:${c}"></span></label>`).join("");
+  if (!$("#joinDlg").open) $("#joinDlg").showModal();
+}
+
+/* ---------------- Director's Office: Roster ---------------- */
+const when = v => (v ? new Date(v).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "");
+function genPassword() {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%*?";
+  const out = []; const buf = new Uint8Array(1);
+  while (out.length < 16) { crypto.getRandomValues(buf); if (buf[0] < 256 - (256 % abc.length)) out.push(abc[buf[0] % abc.length]); }
+  return out.join("");
+}
+async function loadRoster() {
+  const box = $("#rosterList"); box.innerHTML = "<p>Loading the roster…</p>";
+  try {
+    const r = await fetch("/api/admin/users", { cache: "no-store" }); const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Couldn't load the roster");
+    const rows = j.students || [];
+    box.innerHTML = rows.length ? `<table><thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Last seen</th><th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${rows.map(s => `<tr class="${s.status === "disabled" ? "off" : ""}"><td><b>${esc(s.display_name)}</b><br><small>${esc(s.email)}${s.role === "director" ? " · Director" : ""}</small></td><td>${s.status === "disabled" ? "Disabled" : s.first_login_at ? "Active" : "Invited " + esc(when(s.invited_at)) + "<br><small>Not signed in yet</small>"}</td><td>${esc(when(s.last_seen_at)) || "<small>Never</small>"}</td><td>${s.role === "director" ? "" : `<button class="btn ghost small" data-rosterstatus="${esc(s.id)}|${s.status === "disabled" ? "active" : "disabled"}">${s.status === "disabled" ? "Enable" : "Disable"}</button>`}</td></tr>`).join("")}</tbody></table>` : "<p>No students yet. Register the first one above.</p>";
+  } catch (e) { box.innerHTML = `<p>${esc(e.message)}</p>`; }
+}
+function openOffice() {
+  if (!isDirector()) { toast("The Director's Office is for the Lab Director."); return; }
+  $("#regMsg").textContent = "";
+  if (!$("#officeDlg").open) $("#officeDlg").showModal();
+  loadRoster();
 }
 function setLearner(id) { S.current = id; save(); renderAll(); const m = me(); if (m) toast(`Welcome back, ${m.name}.`); }
 
@@ -567,7 +622,16 @@ function onClick(e) {
   if (ds.copy != null) { copy(ds.copy, t); return; }
   if (ds.more) { const el = document.getElementById(ds.more); const open = el.classList.toggle("open"); t.setAttribute("aria-expanded", open); t.textContent = open ? "Show less" : "Read more"; return; }
   if (ds.yt) { openReel(ds.yt); return; }
-  if (ds.learner) { setLearner(ds.learner); $("#joinDlg").close(); return; }
+  if (ds.learner) { claim(ds.learner); renderAll(); toast("Your progress moved into your account."); openJoin(); return; }
+  if (ds.rosterstatus) {
+    const [id, status] = ds.rosterstatus.split("|");
+    if (status === "disabled" && !confirm("Disable this student? They won't be able to sign in until you enable them again.")) return;
+    t.disabled = true;
+    fetch("/api/admin/users", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, status }) })
+      .then(r => r.json().then(j => { if (!r.ok) throw new Error(j.error || "That didn't work."); toast(status === "disabled" ? "Student disabled." : "Student enabled."); }))
+      .catch(err => toast(err.message)).finally(loadRoster);
+    return;
+  }
   if (ds.rmlearner) { const l = S.learners.find(x => x.id === ds.rmlearner); if (l && confirm(`Remove ${l.name} and their progress from this browser?`)) { S.learners = S.learners.filter(x => x.id !== l.id); delete S.data[l.id]; if (S.current === l.id) S.current = S.learners[0] ? S.learners[0].id : null; save(); openJoin(); renderAll(); } return; }
   if (ds.close != null) { t.closest("dialog").close(); return; }
   if (ds.lens) { const d = D(); if (d) { d.lens = ds.lens; save(); } else guest.lens = ds.lens; $$("[data-lens]").forEach(x => x.setAttribute("aria-pressed", x === t)); const f = $("#flow"); if (f) f.className = "flow " + ds.lens; $("#bench").scrollTo({ top: $(".bench-hero").offsetHeight - 10, behavior: reduce() ? "auto" : "smooth" }); return; }
@@ -590,6 +654,9 @@ function onClick(e) {
   if (ds.lf) { lessonFilter = ds.lf; allLessons = false; renderCatalog(); return; }
   switch (ds.act) {
     case "join": e.preventDefault(); $("#setDlg").open && $("#setDlg").close(); openJoin(); break;
+    case "claimnone": S.claimed[acctId()] = true; save(); openJoin(); break;
+    case "genpw": $("#rPw").value = genPassword(); $("#regMsg").textContent = "Copy it before you register. It isn't saved anywhere."; break;
+    case "copypw": if ($("#rPw").value) copy($("#rPw").value, t); break;
     case "closebench": closeBench(); break;
     case "next": openBench(nextBench()); break;
     case "plant": openPlant(ds.plantst ? { station: ds.plantst, tier: ds.planttier } : null); break;
@@ -600,6 +667,7 @@ function onClick(e) {
 }
 function onChange(e) {
   const t = e.target;
+  if (t.name === "color" && t.closest("#joinDlg")) { const m = me(); if (m) { m.color = t.value; save(); renderWho(); renderGarden(); } return; }
   if (t.dataset.done) {
     const [cid, i] = [t.dataset.done.slice(0, t.dataset.done.lastIndexOf(":")), +t.dataset.done.split(":").pop()];
     const g = D() || guest; g.done[cid] = g.done[cid] || []; g.done[cid][i] = t.checked; save();
@@ -626,6 +694,21 @@ function onSubmit(e) {
     } else toast(`${right} of ${qs.length}. Try the others again.`);
     return;
   }
+  if (f.id === "regForm") {
+    e.preventDefault();
+    const msg = $("#regMsg"), btn = f.querySelector("[type=submit]");
+    const body = { name: f.name.value.trim(), email: f.email.value.trim(), password: f.password.value };
+    btn.disabled = true; msg.textContent = "Registering…";
+    fetch("/api/admin/users", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(r => r.json().then(j => {
+        if (!r.ok) throw new Error(j.error || "That didn't work.");
+        msg.textContent = `Registered ${body.name}. Now email ${body.email} their initial password.`;
+        f.name.value = ""; f.email.value = ""; loadRoster();
+      }))
+      .catch(err => { msg.textContent = err.message; })
+      .finally(() => { btn.disabled = false; });
+    return;
+  }
   if (f.id === "joinForm") {
     e.preventDefault(); const name = f.name.value.trim().slice(0, 24); if (!name) { f.name.focus(); return; }
     const color = (f.querySelector("input[name=color]:checked") || {}).value || COLORS[0];
@@ -643,6 +726,7 @@ function onSubmit(e) {
 
 /* ---------------- routing ---------------- */
 function route() {
+  if (/^#\/office/.test(location.hash)) { openOffice(); return; }
   const m = location.hash.match(/^#\/bench\/([a-z]+)/);
   if (m) openBench(m[1], false); else closeBench(false);
 }
@@ -676,8 +760,16 @@ async function start() {
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   addEventListener("popstate", route);
-  await loadContent();
+  addEventListener("hashchange", () => { if (/^#\/office/.test(location.hash)) openOffice(); });
+  $("#officeDlg").addEventListener("close", () => {
+    $("#rPw").value = ""; // the initial password never outlives the dialog
+    if (/^#\/office/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  });
+  const [acct] = await Promise.all([loadMe(), loadContent()]);
+  ACCT = acct; adoptAccount();
+  $("#officeLink").hidden = !isDirector();
   renderAll(); initReveal(); route();
+  if (offerClaim()) openJoin();
   // returning learners skip straight past the walk-in to the desk
   const d = D();
   if (d && d.seenWalk && !location.hash) $("#desk").scrollIntoView();

@@ -32,6 +32,7 @@
     <a href="#recipes">Recipe Box</a>
     <a href="#catalog">Card Catalog</a>
     <a href="#garden">Garden</a>
+    <a href="#/office/roster" id="officeLink" hidden>Director's Office</a>
   </nav>
   <button class="who" id="whoBtn" aria-haspopup="dialog"><span class="av" id="whoAv" aria-hidden="true">?</span><span><small>Who's here</small><b id="whoName">Join in</b></span></button>
   <button class="iconbtn" id="setBtn" aria-label="Settings" aria-haspopup="dialog">⚙︎</button>
@@ -84,7 +85,7 @@
       <p class="k">The Lab Director</p>
       <h2>The board changes every week.</h2>
       <p>New lessons, new recipes and a new word from the Director at four benches. The workshop keeps growing, and so will you.</p>
-      <div class="cta"><a class="btn primary" href="#hall">Step inside</a><button class="btn ghost" data-act="join">Who's joining?</button></div>
+      <div class="cta"><a class="btn primary" href="#hall">Step inside</a><button class="btn ghost" data-act="join">Your account</button></div>
     </div>
 
     <div class="walk-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -93,7 +94,7 @@
     <button class="fly-replay" id="flyReplay" hidden>↺ Replay intro</button>
 
     <!-- shown instead of the moving tour when motion is calm -->
-    <div class="scene-static"><img src="img/v2/door-s.webp" alt="" loading="lazy"><div class="cap"><p class="k">myclaudelab · a family workshop</p><h1>Some rooms teach you. This one lets you make.</h1><p>A workshop for learning Claude, from your very first prompt to the top 10% of people who use it. Thirteen benches on three arcs, a Lab Director, and a board that changes every week.</p><div class="cta"><a class="btn primary" href="#hall">Step inside</a><button class="btn ghost" data-act="join">Who's joining?</button></div></div></div>
+    <div class="scene-static"><img src="img/v2/door-s.webp" alt="" loading="lazy"><div class="cap"><p class="k">myclaudelab · a family workshop</p><h1>Some rooms teach you. This one lets you make.</h1><p>A workshop for learning Claude, from your very first prompt to the top 10% of people who use it. Thirteen benches on three arcs, a Lab Director, and a board that changes every week.</p><div class="cta"><a class="btn primary" href="#hall">Step inside</a><button class="btn ghost" data-act="join">Your account</button></div></div></div>
   </div>
 </section>
 
@@ -243,16 +244,37 @@
 
 <!-- ============ DIALOGS ============ -->
 <dialog id="joinDlg" aria-labelledby="joinH"><div class="dlg">
-  <h2 id="joinH">Who's joining the workshop?</h2>
-  <p>Pick your name, or add yourself. Stamps and progress are kept in this browser, one set per learner.</p>
-  <div class="learners" id="learnerList"></div>
-  <form id="joinForm">
-    <label class="f" for="jName">New learner</label>
-    <input type="text" id="jName" name="name" maxlength="24" autocomplete="off" placeholder="Your first name">
-    <div style="margin-top:12px;font-weight:600" id="swLbl">Your color</div>
-    <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="swLbl"></div>
-    <div class="acts"><button type="button" class="btn ghost" data-close>Not now</button><button type="submit" class="btn primary">Add me</button></div>
-  </form>
+  <h2 id="joinH">You're signed in</h2>
+  <p id="acctLine"></p>
+  <div id="claimBox" hidden>
+    <h3 class="sub-h">Bring your progress with you?</h3>
+    <p>This browser kept progress from before accounts. If one of these is yours, tap it and it moves into your account. The others stay as they are.</p>
+    <div class="learners" id="learnerList"></div>
+    <button type="button" class="btn ghost small" data-act="claimnone">None of these are mine</button>
+  </div>
+  <div style="margin-top:14px;font-weight:600" id="swLbl">Your color</div>
+  <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="swLbl"></div>
+  <div class="acts"><a class="btn ghost" href="/__logout">Sign out</a><button type="button" class="btn primary" data-close>Done</button></div>
+</div></dialog>
+
+<dialog id="officeDlg" class="wide" aria-labelledby="officeH"><div class="dlg">
+  <h2 id="officeH">Director's Office</h2>
+  <div class="office-tabs" role="tablist" aria-label="Director's Office"><button role="tab" aria-selected="true" id="tabRoster">Roster</button></div>
+  <section role="tabpanel" aria-labelledby="tabRoster">
+    <p>Register a student, then email them their initial password yourself. They choose their own password the first time they sign in.</p>
+    <form id="regForm" autocomplete="off">
+      <label class="f" for="rName">Name</label>
+      <input type="text" id="rName" name="name" maxlength="60" required>
+      <label class="f" for="rEmail">Email</label>
+      <input type="email" id="rEmail" name="email" required>
+      <label class="f" for="rPw">Initial password</label>
+      <div class="pwrow"><input type="text" id="rPw" name="password" minlength="10" maxlength="72" required spellcheck="false" autocapitalize="off"><button type="button" class="btn ghost small" data-act="genpw">Generate</button><button type="button" class="btn ghost small" data-act="copypw">Copy</button></div>
+      <p class="hint" id="regMsg" role="status"></p>
+      <div class="acts"><button type="submit" class="btn primary">Register</button></div>
+    </form>
+    <div id="rosterList" class="roster"></div>
+  </section>
+  <div class="acts"><button class="btn primary" data-close>Done</button></div>
 </div></dialog>
 
 <dialog id="plantDlg" aria-labelledby="plantH"><div class="dlg">
@@ -273,7 +295,7 @@
   <h2 id="setH">Workshop settings</h2>
   <div class="set-row"><span><b>Calm motion</b><br><small style="color:var(--muted)">Turns off the moving tour and animations.</small></span><label class="switch"><input type="checkbox" id="motionSw" aria-label="Calm motion"><span></span></label></div>
   <div class="set-row"><span><b>Replay the walk-in</b></span><button class="btn ghost small" data-act="replaywalk">Replay</button></div>
-  <div class="set-row"><span><b>Learners</b><br><small style="color:var(--muted)">Switch, add or remove learners on this device.</small></span><button class="btn ghost small" data-act="join">Manage</button></div>
+  <div class="set-row"><span><b>Your account</b><br><small style="color:var(--muted)">Change your color, bring over old progress or sign out.</small></span><button class="btn ghost small" data-act="join">Open</button></div>
   <div class="set-row"><span><b>Start my progress over</b><br><small style="color:var(--muted)">Clears stamps and checks for the current learner only.</small></span><button class="btn ghost small" data-act="reset">Reset</button></div>
   <div class="acts"><button class="btn primary" data-close>Done</button></div>
 </div></dialog>
