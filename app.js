@@ -210,10 +210,12 @@ const walk = (() => {
 // Plays once over the walk-in, then moves into the hall the way "Skip to the hall" does.
 // Calm motion: no autoplay; the poster waits behind a play button.
 const intro = (() => {
-  let fly, v, play, replayBtn, done = false, pending = false;
+  let fly, v, play, replayBtn, soundBtn, done = false, pending = false;
   const near = () => scrollY < innerHeight * 0.15;
   const enterRoom = () => $("#hall").scrollIntoView({ behavior: reduce() ? "auto" : "smooth" });
   const showPlay = (on, label) => { play.hidden = !on; if (label) play.setAttribute("aria-label", label); };
+  // the soundtrack is muxed into the video; browsers only allow sound after a tap, so it starts muted
+  function setSound(on) { v.muted = !on; soundBtn.setAttribute("aria-pressed", on); soundBtn.firstElementChild.textContent = on ? "🔊" : "🔇"; $(".t", soundBtn).textContent = on ? "Sound on" : "Sound off"; }
   function tryPlay() { const p = v.play(); if (p && p.catch) p.catch(() => showPlay(true, "Play the flythrough")); }
   function rewind() { try { v.currentTime = 0; } catch (e) {} }
   function dismiss() { done = true; pending = false; v.pause(); fly.classList.add("done"); replayBtn.hidden = reduce(); }
@@ -234,12 +236,14 @@ const intro = (() => {
     if ((d && d.seenWalk && !location.hash) || deepLink || !near()) { v.autoplay = false; dismiss(); } else { v.autoplay = true; tryPlay(); }
   }
   function start() {
-    fly = $("#fly"); v = $("#flyVid"); play = $("#flyPlay"); replayBtn = $("#flyReplay");
+    fly = $("#fly"); v = $("#flyVid"); play = $("#flyPlay"); replayBtn = $("#flyReplay"); soundBtn = $("#flySound");
     if (!fly || !v) return;
     v.addEventListener("ended", leave);
     v.addEventListener("playing", () => showPlay(false));
-    play.addEventListener("click", () => { if (reduce()) v.controls = true; if (v.ended) rewind(); done = false; fly.classList.remove("done"); showPlay(false); tryPlay(); });
+    play.addEventListener("click", () => { if (reduce()) v.controls = true; setSound(true); if (v.ended) rewind(); done = false; fly.classList.remove("done"); showPlay(false); tryPlay(); });
     $("#flySkip").addEventListener("click", leave);
+    soundBtn.addEventListener("click", () => { setSound(v.muted); if (v.paused && !done) tryPlay(); });
+    v.addEventListener("volumechange", () => { if ((soundBtn.getAttribute("aria-pressed") === "true") === v.muted) setSound(!v.muted); });
     replayBtn.addEventListener("click", replay);
     addEventListener("scroll", onScroll, { passive: true });
     reset();
