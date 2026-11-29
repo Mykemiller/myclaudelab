@@ -86,6 +86,23 @@
         "title": "Create and edit files with Claude (Claude Help Center)",
         "url": "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
       }
+    },
+    {
+      "id": "2026-11-29-what-could-you-take-on",
+      "date": "2026-11-29",
+      "station": "duet",
+      "title": "Ask Claude what it could take off your plate",
+      "ingredients": [
+        "Claude Duet with your mail and calendar connected",
+        "Five minutes to read its suggestions",
+        "One task you'd happily hand off"
+      ],
+      "method": "What could you take on for me this week? Look at [my inbox and calendar] and suggest [three] things you could handle, starting with the easiest.",
+      "notes": "The first line comes straight from Anthropic's Claude Duet tutorial. Duet drafts and prepares the work, but asks for your approval before it sends a message for you, pays, signs or deletes anything. It's a research preview on Pro, Max and Ultra plans in the US, through a waitlist.",
+      "source": {
+        "title": "Use Claude Duet to proactively handle your everyday tasks (Claude Academy)",
+        "url": "https://academy.claude.com/tutorials/use-claude-duet"
+      }
     }
   ]
 }
