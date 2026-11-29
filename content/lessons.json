@@ -72,6 +72,18 @@
         "title": "Upload files to Claude (Claude Help Center)",
         "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
       }
+    },
+    {
+      "id": "2026-11-29-pick-a-model",
+      "date": "2026-11-29",
+      "station": "models",
+      "title": "Pick the engine, then the effort",
+      "body": "Claude comes in four models: Fable, Opus, Sonnet and Haiku. They differ in how capable they are, how fast they answer and how much of your usage they use. For most everyday knowledge work, Anthropic recommends starting with Opus; a smaller model like Sonnet answers faster and does best on clear, bounded tasks. There's also an effort setting: raise it and Claude thinks longer and checks more of its work, lower it for a quicker pass. Both live in the model menu next to the send button. Free plans include Haiku and Sonnet, and paid plans add Opus.",
+      "tryIt": "Ask the same tricky planning question twice, once with effort set low and once set high, and compare how the answers differ.",
+      "source": {
+        "title": "Choosing a Claude model for knowledge workers (Claude Academy)",
+        "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
+      }
     }
   ]
 }
