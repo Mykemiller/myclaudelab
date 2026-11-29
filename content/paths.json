@@ -211,5 +211,21 @@
       "title": "You're the maker",
       "body": "Claude is a powerful tool, not the boss. You decide what's good enough, and you put your name on what you share."
     }
-  ]
+  ],
+  "keepUp": {
+    "eyebrow": "Keep the workshop growing",
+    "front": "New skills, prompt techniques and mods show up every week. How do you keep up without it turning into a second job?",
+    "flip": "Flip for one way",
+    "backTitle": "One way: the Claude Upgrade Hub",
+    "back": [
+      "It's a Notion page that does the scouting for you. Claude checks for new skills, mods and tips on a schedule and lines them up as \"New\". You pick what to try, and nothing gets installed unless you say so.",
+      "Setup takes about 15 minutes. After that it's 15 to 20 minutes on a Monday to look over what came in and choose one to three things to try."
+    ],
+    "link": {
+      "label": "Get the Starter Kit",
+      "url": "https://app.notion.com/p/Claude-Upgrade-Hub-Starter-Kit-42389a0c16808146b226ee5df3764968"
+    },
+    "note": "Duplicate it into your own Notion. You'll need a Claude plan with scheduled tasks and the Notion connector.",
+    "flipBack": "Flip back"
+  }
 }

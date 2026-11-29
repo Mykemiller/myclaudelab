@@ -7,7 +7,7 @@ Everything a visitor reads on myclaudelab.com comes from the JSON files in this 
 | `stations.json` | The 13 benches on three arcs: name, promise, 4D focus, what-is-it text, shop rule, "now question it" card, Academy links, source, and the hotspot position on the hall photo |
 | `challenges.json` | Spark, Build and Invent challenges for every bench: brief, copy-ready prompt, done-when checks, three hints |
 | `selfchecks.json` | The on-site self-check at every bench: three multiple-choice questions with explanations |
-| `paths.json` | The Maker Ladder (Visitor to Master Maker), Tool Belt Check, Tool Cage rules and the four explorer's paths |
+| `paths.json` | The Maker Ladder (Visitor to Master Maker), Tool Belt Check, Tool Cage rules, the four explorer's paths, and the "Keep the workshop growing" flip card (`keepUp`) |
 | `director.json` | The Lab Director's current clips (four key benches) and an archive. Clips stay private in HeyGen. Never store a play link (`src`) here: this repository is public, and the site gets fresh links from `/api/director` |
 | `captions/` | WebVTT captions for every Director clip |
 | `whatsnew.json` | The chalkboard on the Director's Desk for the current week |

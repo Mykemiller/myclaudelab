@@ -393,8 +393,40 @@ function gradeCard(ok) {
 }
 
 /* ---------------- the path ---------------- */
+// "Keep the workshop growing" flip card: built once, so a re-render never flips it back mid-read.
+function renderKeepUp() {
+  const el = $("#keepUp"), k = C.paths.keepUp;
+  if (!el || !k || el.dataset.ready) return;
+  el.dataset.ready = "1";
+  const url = safeUrl(k.link && k.link.url);
+  el.innerHTML = `<div class="flip" id="keepUpCard">
+    <div class="face front">
+      <button class="flip-hit" type="button" data-flip="1" aria-expanded="false" aria-controls="keepUpBack">
+        <span class="eyebrow">${esc(k.eyebrow)}</span>
+        <span class="q">${esc(k.front)}</span>
+        <span class="cue">${esc(k.flip)} <span aria-hidden="true">↻</span></span>
+      </button>
+    </div>
+    <div class="face back" id="keepUpBack" inert>
+      <h3 tabindex="-1">${esc(k.backTitle)}</h3>
+      ${k.back.map(t => `<p>${esc(t)}</p>`).join("")}
+      ${url ? `<a class="btn primary small" href="${esc(url)}" target="_blank" rel="noopener">${esc(k.link.label)} <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>` : ""}
+      <p class="note">${esc(k.note)}</p>
+      <button class="btn ghost small flip-back" type="button" data-flip="0">${esc(k.flipBack)}</button>
+    </div>
+  </div>`;
+}
+function flipKeepUp(on) {
+  const card = $("#keepUpCard"); if (!card) return;
+  const front = $(".front", card), back = $(".back", card);
+  card.classList.toggle("flipped", on);
+  $(".flip-hit", card).setAttribute("aria-expanded", on);
+  if (on) { front.inert = true; back.inert = false; setTimeout(() => $("h3", back).focus({ preventScroll: true }), reduce() ? 0 : 320); }
+  else { back.inert = true; front.inert = false; $(".flip-hit", card).focus({ preventScroll: true }); }
+}
 function renderPath() {
   const d = data(), r = rankInfo(d);
+  renderKeepUp();
   $("#ladder").innerHTML = C.paths.ranks.map((k, i) => `<li class="rung${i === r.i ? " now" : ""}${i < r.i ? " done" : ""}">
     <div class="n">Rung ${i + 1}${i === r.i ? " · you are here" : ""}</div><h3>${esc(k.name)}</h3><div class="pct">${esc(k.pct)}</div><p>${esc(k.can)}</p>
     ${k.needs.length ? `<ul>${k.needs.map(n => `<li class="${need(n, d) ? "ok" : ""}">${esc(n.label)}</li>`).join("")}</ul>` : ""}</li>`).join("");
@@ -620,6 +652,7 @@ function onClick(e) {
   const ds = t.dataset;
   if (ds.bench) { e.preventDefault(); openBench(ds.bench); return; }
   if (ds.copy != null) { copy(ds.copy, t); return; }
+  if (ds.flip != null && t.closest("#keepUpCard")) { flipKeepUp(ds.flip === "1"); return; }
   if (ds.more) { const el = document.getElementById(ds.more); const open = el.classList.toggle("open"); t.setAttribute("aria-expanded", open); t.textContent = open ? "Show less" : "Read more"; return; }
   if (ds.yt) { openReel(ds.yt); return; }
   if (ds.learner) { claim(ds.learner); renderAll(); toast("Your progress moved into your account."); openJoin(); return; }
