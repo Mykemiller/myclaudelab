@@ -84,6 +84,18 @@
         "title": "Choosing a Claude model for knowledge workers (Claude Academy)",
         "url": "https://academy.claude.com/tutorials/choosing-the-right-claude-model"
       }
+    },
+    {
+      "id": "2026-11-30-mods",
+      "date": "2026-11-30",
+      "station": "mods",
+      "title": "Mods: remodel Claude Code itself",
+      "body": "In Claude Code, a mod is a small add-on that changes how Claude Code looks and behaves. A mod can add a new panel, restyle parts of the screen, add your own /command, or pause a risky step like deleting files so you can check it first. You don't have to write one by hand: Anthropic's docs say you can describe what you want in a Claude Code session and Claude writes the mod. One important caution: a mod is code that runs with your permissions and can read your files, so install mods only from people and marketplaces you trust.",
+      "tryIt": "In Claude Code, type /plugin and look under Built-in to see the mods that come with it, then try /diff.",
+      "source": {
+        "title": "Mods overview (Claude Code Docs)",
+        "url": "https://code.claude.com/docs/en/plugins/mods/overview"
+      }
     }
   ]
 }

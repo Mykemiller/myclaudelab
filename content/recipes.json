@@ -103,6 +103,23 @@
         "title": "Use Claude Duet to proactively handle your everyday tasks (Claude Academy)",
         "url": "https://academy.claude.com/tutorials/use-claude-duet"
       }
+    },
+    {
+      "id": "2026-11-30-three-layouts",
+      "date": "2026-11-30",
+      "station": "designs",
+      "title": "Ask for three layouts, then pick",
+      "ingredients": [
+        "The page or screen you're imagining",
+        "Who will use it",
+        "What must be on it"
+      ],
+      "method": "Show me three different layouts for [a page, like a family recipe-sharing app's home screen] for [who uses it]. It needs [must-haves, like search, favorites and a this week's dinners list]. Put each layout on its own artboard.",
+      "notes": "Anthropic's design tutorial uses this \"three different layouts\" trick so you can compare before committing. Each design opens on a canvas where you can click to edit text, leave comments for Claude, and share or export it. Claude Design is available on every plan.",
+      "source": {
+        "title": "Using Claude Design for prototypes and UX (Claude Academy)",
+        "url": "https://academy.claude.com/tutorials/using-claude-design-for-prototypes-and-ux"
+      }
     }
   ]
 }
