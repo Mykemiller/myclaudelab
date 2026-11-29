@@ -397,7 +397,7 @@ dialog .dlg{padding:24px}
 dialog h2{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin:0 0 6px}
 dialog p{color:var(--muted);margin:0 0 16px}
 dialog label.f{display:block;font-weight:600;margin:12px 0 6px}
-dialog input[type=text],dialog input[type=url],dialog textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid #4a4237;background:#0f0c09;color:var(--text)}
+dialog input[type=text],dialog input[type=url],dialog input[type=email],dialog textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid #4a4237;background:#0f0c09;color:var(--text)}
 dialog textarea{min-height:80px;resize:vertical}
 dialog .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .learners{display:flex;flex-direction:column;gap:8px;margin:10px 0}
@@ -453,3 +453,17 @@ html.reduce .walk-chalk{display:none}
 .hot.dir .pin::after{border-color:#fff3d6;opacity:.9}
 .hot.dir .lbl::before{content:"▶ Director";display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#fff3d6;font-weight:700;margin-bottom:2px}
 html.reduce .hot .pin::after{animation:none}
+
+/* accounts and the Director's Office (MY-42) */
+dialog .sub-h{font-size:1.05rem;margin:16px 0 4px}
+.office-tabs{display:flex;gap:6px;margin:6px 0 14px;border-bottom:1px solid var(--line)}
+.office-tabs [role=tab]{font:inherit;font-weight:600;background:none;border:0;color:var(--muted);padding:8px 12px;border-bottom:3px solid transparent;cursor:pointer}
+.office-tabs [role=tab][aria-selected=true]{color:var(--text);border-bottom-color:var(--accent,#F2B632)}
+.pwrow{display:flex;gap:8px;flex-wrap:wrap}.pwrow input{flex:1 1 200px;font-family:ui-monospace,Menlo,monospace}
+dialog .hint{min-height:1.4em;margin:8px 0 0;font-size:.95rem}
+.roster{margin-top:18px;overflow-x:auto}
+.roster table{width:100%;border-collapse:collapse;font-size:.95rem}
+.roster th,.roster td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.roster th{color:var(--muted);font-weight:600}
+.roster small{color:var(--muted)}
+.roster .off{opacity:.55}

@@ -1,6 +1,6 @@
 // The Lab Director's clips live privately in HeyGen. Their play links expire after about a week.
-// This function hands a family member a fresh link on demand, so clips never go stale.
-// It only runs behind the family password (middleware.js guards every path),
+// This function hands a signed-in student a fresh link on demand, so clips never go stale.
+// It only runs behind sign-in (middleware.js guards every path),
 // only for clip ids listed in content/director.json, and only when a parent has set
 // the HEYGEN_API_KEY environment variable in Vercel. Without the key it answers 404
 // and the page shows the Director's words as a transcript instead. Play links are never
@@ -16,7 +16,7 @@ export default async function handler(req) {
   const key = process.env.HEYGEN_API_KEY;
   if (!key) return new Response("Not configured", { status: 404 });
 
-  // Only clips the workshop lists. Forward the family cookie so the request passes the gate.
+  // Only clips the workshop lists. Forward the session cookies so the request passes the gate.
   const listed = await fetch(new URL("/content/director.json", url), {
     headers: { cookie: req.headers.get("cookie") || "" },
   }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
