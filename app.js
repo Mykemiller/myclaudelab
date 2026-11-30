@@ -436,30 +436,30 @@ function renderKeepUp() {
   if (!el || !k || el.dataset.ready) return;
   el.dataset.ready = "1";
   const url = safeUrl(k.link && k.link.url);
-  el.innerHTML = `<div class="flip" id="keepUpCard">
-    <div class="face front">
-      <button class="flip-hit" type="button" data-flip="1" aria-expanded="false" aria-controls="keepUpBack">
+  el.innerHTML = `<div class="ku-card" id="keepUpCard">
+    <div class="ku-face ku-front">
+      <button class="ku-hit" type="button" data-flip="1" aria-expanded="false" aria-controls="keepUpBack">
         <span class="eyebrow">${esc(k.eyebrow)}</span>
         <span class="q">${esc(k.front)}</span>
         <span class="cue">${esc(k.flip)} <span aria-hidden="true">↻</span></span>
       </button>
     </div>
-    <div class="face back" id="keepUpBack" inert>
+    <div class="ku-face ku-back" id="keepUpBack" inert>
       <h3 tabindex="-1">${esc(k.backTitle)}</h3>
       ${k.back.map(t => `<p>${esc(t)}</p>`).join("")}
       ${url ? `<a class="btn primary small" href="${esc(url)}" target="_blank" rel="noopener">${esc(k.link.label)} <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>` : ""}
       <p class="note">${esc(k.note)}</p>
-      <button class="btn ghost small flip-back" type="button" data-flip="0">${esc(k.flipBack)}</button>
+      <button class="btn ghost small ku-flipback" type="button" data-flip="0">${esc(k.flipBack)}</button>
     </div>
   </div>`;
 }
 function flipKeepUp(on) {
   const card = $("#keepUpCard"); if (!card) return;
-  const front = $(".front", card), back = $(".back", card);
-  card.classList.toggle("flipped", on);
-  $(".flip-hit", card).setAttribute("aria-expanded", on);
+  const front = $(".ku-front", card), back = $(".ku-back", card);
+  card.classList.toggle("ku-flipped", on);
+  $(".ku-hit", card).setAttribute("aria-expanded", on);
   if (on) { front.inert = true; back.inert = false; setTimeout(() => $("h3", back).focus({ preventScroll: true }), reduce() ? 0 : 320); }
-  else { back.inert = true; front.inert = false; $(".flip-hit", card).focus({ preventScroll: true }); }
+  else { back.inert = true; front.inert = false; $(".ku-hit", card).focus({ preventScroll: true }); }
 }
 function renderPath() {
   const d = data(), r = rankInfo(d);
