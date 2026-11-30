@@ -120,6 +120,23 @@
         "title": "Using Claude Design for prototypes and UX (Claude Academy)",
         "url": "https://academy.claude.com/tutorials/using-claude-design-for-prototypes-and-ux"
       }
+    },
+    {
+      "id": "2026-12-01-check-in-a-fresh-chat",
+      "date": "2026-12-01",
+      "station": "discernment",
+      "title": "Have a fresh chat check the answer",
+      "ingredients": [
+        "An answer from Claude that matters",
+        "Any sources it gave",
+        "A new chat"
+      ],
+      "method": "Here is an answer I got about [the topic]. Find any errors in it, check that the sources it cites actually support what it says, and tell me how confident you are in each main claim. It's ok if you don't know.\n\n[paste the answer and its sources]",
+      "notes": "Anthropic's tutorial on hallucinations suggests starting a new chat and asking it to find errors, because a fresh session isn't invested in the first answer. Saying \"It's ok if you don't know\" gives Claude permission to admit uncertainty. Use this most for specific facts, numbers, dates and citations, where mistakes are most likely, and still open one source yourself.",
+      "source": {
+        "title": "Why do AI models hallucinate? (Claude Academy)",
+        "url": "https://academy.claude.com/tutorials/why-do-ai-models-hallucinate"
+      }
     }
   ]
 }

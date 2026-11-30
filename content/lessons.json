@@ -96,6 +96,18 @@
         "title": "Mods overview (Claude Code Docs)",
         "url": "https://code.claude.com/docs/en/plugins/mods/overview"
       }
+    },
+    {
+      "id": "2026-12-01-claude-motion",
+      "date": "2026-12-01",
+      "station": "motion",
+      "title": "Claude Motion: turn your work into a short animation",
+      "body": "Claude Motion turns your own content into a short animation, like a 30-second explainer of a report or an animated chart. It doesn't generate video footage or realistic people. Instead Claude builds the animation as code that moves your text, charts, shapes and images, so it plays like a video but you can change one word, number or timing and the rest stays put. Ask for an animation in any chat, or pick Motion as the output in the message box. You can tweak it by asking (\"Slow down the second scene\"), edit it directly, then export it as an MP4 or share it. Claude Motion is in beta on Team and Enterprise plans, and longer animations use more of your plan's usage than a typical message.",
+      "tryIt": "Attach a short report or a few numbers and ask Claude to turn it into a 30-second explainer, saying who will watch it and where it will play.",
+      "source": {
+        "title": "Get started with Claude Motion (Claude Help Center)",
+        "url": "https://support.claude.com/en/articles/17454997-get-started-with-claude-motion"
+      }
     }
   ]
 }
