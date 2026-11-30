@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="A household budget spreadsheet with a who-paid column and a bar chart of spending by category">
+<rect width="560" height="300" fill="#15110d"/>
+<g font-family="Avenir Next, Segoe UI, system-ui, sans-serif" font-size="13">
+<rect x="28" y="36" width="300" height="214" rx="12" fill="#f5eddc"/>
+<rect x="28" y="36" width="300" height="32" rx="12" fill="#ebdfc6"/><rect x="28" y="56" width="300" height="12" fill="#ebdfc6"/>
+<g fill="#2a231b" font-weight="700"><text x="44" y="57">Category</text><text x="160" y="57">Amount</text><text x="244" y="57">Who paid</text></g>
+<g stroke="rgba(42,35,27,.18)"><path d="M28 100h300M28 132h300M28 164h300M28 196h300M28 228h300M148 68v182M232 68v182"/></g>
+<g fill="#2a231b"><text x="44" y="90">Groceries</text><text x="160" y="90">$612</text><text x="44" y="122">Utilities</text><text x="160" y="122">$238</text><text x="44" y="154">Gas</text><text x="160" y="154">$164</text><text x="44" y="186">Fun</text><text x="160" y="186">$120</text><text x="44" y="218">Total</text><text x="160" y="218" font-weight="700">=SUM(B2:B5)</text></g>
+<g fill="#2a231b"><text x="244" y="90">Sam ▾</text><text x="244" y="122">Alex ▾</text><text x="244" y="154">Sam ▾</text><text x="244" y="186">Alex ▾</text></g>
+<rect x="352" y="36" width="180" height="214" rx="12" fill="#1e1913" stroke="rgba(239,230,212,.18)"/>
+<text x="442" y="62" fill="#efe6d4" text-anchor="middle" font-weight="600">Spending by category</text>
+<path d="M372 222h144" stroke="rgba(239,230,212,.3)"/>
+<rect x="380" y="98" width="24" height="124" fill="#c9a24b"/><rect x="414" y="174" width="24" height="48" fill="#58a7a0"/><rect x="448" y="189" width="24" height="33" fill="#e2813f"/><rect x="482" y="198" width="24" height="24" fill="#b48ad8"/>
+<g fill="#b8ac95" font-size="11" text-anchor="middle"><text x="392" y="240">Food</text><text x="426" y="240">Bills</text><text x="460" y="240">Gas</text><text x="494" y="240">Fun</text></g>
+</g></svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="Scattered trip ideas on sticky notes get sorted into three groups">
+<rect width="560" height="300" fill="#15110d"/>
+<g font-family="Avenir Next, Segoe UI, system-ui, sans-serif" font-size="11" fill="#2a231b">
+<g transform="rotate(-6 70 80)"><rect x="34" y="52" width="74" height="50" rx="4" fill="#ecc977"/><text x="42" y="80">hot springs?</text></g>
+<g transform="rotate(5 140 150)"><rect x="104" y="124" width="74" height="50" rx="4" fill="#e9b3a1"/><text x="112" y="152">cheap flights</text></g>
+<g transform="rotate(-3 60 200)"><rect x="24" y="182" width="74" height="50" rx="4" fill="#a9d3c9"/><text x="34" y="210">rent a cabin</text></g>
+<g transform="rotate(8 170 70)"><rect x="132" y="44" width="74" height="50" rx="4" fill="#a9d3c9"/><text x="140" y="72">Grandma's?</text></g>
+<g transform="rotate(-8 150 230)"><rect x="118" y="206" width="74" height="50" rx="4" fill="#ecc977"/><text x="126" y="234">kayak day</text></g>
+</g>
+<path d="M226 150h56" stroke="#ecc977" stroke-width="3" stroke-dasharray="5 5"/><path d="M278 141l12 9-12 9z" fill="#ecc977"/>
+<g font-family="Avenir Next, Segoe UI, system-ui, sans-serif">
+<g font-size="12" fill="#efe6d4" font-weight="600"><text x="306" y="58">Things to do</text><text x="306" y="138">Where to stay</text><text x="306" y="218">Getting there</text></g>
+<g font-size="11" fill="#2a231b">
+<rect x="306" y="66" width="96" height="34" rx="4" fill="#ecc977"/><text x="314" y="88">hot springs?</text>
+<rect x="410" y="66" width="96" height="34" rx="4" fill="#ecc977"/><text x="418" y="88">kayak day</text>
+<rect x="306" y="146" width="96" height="34" rx="4" fill="#a9d3c9"/><text x="314" y="168">rent a cabin</text>
+<rect x="410" y="146" width="96" height="34" rx="4" fill="#a9d3c9"/><text x="418" y="168">Grandma's?</text>
+<rect x="306" y="226" width="96" height="34" rx="4" fill="#e9b3a1"/><text x="314" y="248">cheap flights</text>
+</g></g></svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="A faster model does the work and calls the top model for advice on the hard decisions">
+<rect width="560" height="300" fill="#15110d"/>
+<g font-family="Avenir Next, Segoe UI, system-ui, sans-serif">
+<rect x="34" y="96" width="190" height="112" rx="16" fill="#1e1913" stroke="#e2a44f" stroke-width="2"/>
+<text x="129" y="132" fill="#efe6d4" font-size="16" font-weight="600" text-anchor="middle">The contractor</text>
+<text x="129" y="156" fill="#b8ac95" font-size="13" text-anchor="middle">a faster model</text>
+<text x="129" y="182" fill="#b8ac95" font-size="13" text-anchor="middle">does the work</text>
+<rect x="336" y="96" width="190" height="112" rx="16" fill="#2a231b" stroke="#b48ad8" stroke-width="2"/>
+<text x="431" y="132" fill="#efe6d4" font-size="16" font-weight="600" text-anchor="middle">The architect</text>
+<text x="431" y="156" fill="#b8ac95" font-size="13" text-anchor="middle">the top model</text>
+<text x="431" y="182" fill="#b8ac95" font-size="13" text-anchor="middle">advises on hard calls</text>
+<path d="M232 136h90" stroke="#ecc977" stroke-width="3"/><path d="M318 127l12 9-12 9z" fill="#ecc977"/>
+<path d="M328 172h-90" stroke="#58a7a0" stroke-width="3"/><path d="M242 163l-12 9 12 9z" fill="#58a7a0"/>
+<text x="280" y="124" fill="#ecc977" font-size="12" text-anchor="middle">"Is this wall safe to move?"</text>
+<text x="280" y="196" fill="#7fc3bb" font-size="12" text-anchor="middle">advice</text>
+<text x="280" y="262" fill="#b8ac95" font-size="13" text-anchor="middle">Top-tier judgment only where it matters</text>
+</g></svg>

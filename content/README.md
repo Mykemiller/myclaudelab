@@ -10,6 +10,7 @@ Everything a visitor reads on myclaudelab.com comes from the JSON files in this 
 | `paths.json` | The Maker Ladder (Visitor to Master Maker), Tool Belt Check, Tool Cage rules, the four explorer's paths, and the "Keep the workshop growing" flip card (`keepUp`) |
 | `director.json` | The Lab Director's current clips (four key benches) and an archive. Clips stay private in HeyGen. Never store a play link (`src`) here: this repository is public, and the site gets fresh links from `/api/director` |
 | `captions/` | WebVTT captions for every Director clip |
+| `upgrades.json` | "New this month": one card per bench for the month's biggest Claude upgrades (shown near the top of the bench), and the capstone stacks under the Maker Ladder. Art is our own, in `img/nov/` |
 | `whatsnew.json` | The chalkboard on the Director's Desk for the current week |
 | `lessons.json` | Card catalog lessons |
 | `recipes.json` | Recipe box cards |

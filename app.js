@@ -13,13 +13,13 @@ const ARC_COL = { 1: "var(--arc1)", 2: "var(--arc2)", 3: "var(--arc3)" };
 const COLORS = ["#E4A44F", "#58A7A0", "#B48AD8", "#E2813F", "#7FAE6A", "#C76B72", "#6E9BD1", "#D9C27A"];
 
 /* ---------------- content ---------------- */
-const C = { stations: [], arcs: [], challenges: [], checks: {}, director: { current: [] }, whatsnew: { items: [] }, paths: { paths: [], ranks: [], belt: [], cage: [] }, lessons: [], recipes: [], cards: [], videos: [], academy: [] };
+const C = { stations: [], arcs: [], challenges: [], checks: {}, director: { current: [] }, whatsnew: { items: [] }, paths: { paths: [], ranks: [], belt: [], cage: [] }, lessons: [], upgrades: { items: [] }, recipes: [], cards: [], videos: [], academy: [] };
 const st = id => C.stations.find(s => s.id === id);
 const imgSet = name => `img/v2/${name}-s.webp 720w, img/v2/${name}.webp 1280w`;
 
 async function loadContent() {
   const get = f => fetch(f, { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
-  const [s, ch, q, d, w, p, l, r, f, v] = await Promise.all(["stations", "challenges", "selfchecks", "director", "whatsnew", "paths", "lessons", "recipes", "flashcards", "videos"].map(n => get(`content/${n}.json`)));
+  const [s, ch, q, d, w, p, l, r, f, v, u] = await Promise.all(["stations", "challenges", "selfchecks", "director", "whatsnew", "paths", "lessons", "recipes", "flashcards", "videos", "upgrades"].map(n => get(`content/${n}.json`)));
   C.stations = s.stations || []; C.arcs = s.arcs || [];
   C.challenges = ch.challenges || []; C.checks = q.checks || {};
   C.director = d && d.current ? d : { current: [] };
@@ -27,6 +27,7 @@ async function loadContent() {
   C.paths = Object.assign(C.paths, p || {});
   const newest = (a, b) => String(b.date).localeCompare(String(a.date));
   C.lessons = (l.lessons || []).filter(x => x && x.id && x.title).sort(newest);
+  C.upgrades = { month: (u && u.month) || "", items: ((u && u.items) || []).filter(x => x && x.id && x.station && x.title), capstones: (u && u.capstones) || null };
   C.recipes = (r.recipes || []).filter(x => x && x.id && x.title).sort(newest);
   C.cards = f.cards || []; C.videos = v.videos || []; C.academy = v.academy || [];
 }
@@ -463,7 +464,7 @@ function flipKeepUp(on) {
 }
 function renderPath() {
   const d = data(), r = rankInfo(d);
-  renderKeepUp();
+  renderKeepUp(); renderCapstones();
   $("#ladder").innerHTML = C.paths.ranks.map((k, i) => `<li class="rung${i === r.i ? " now" : ""}${i < r.i ? " done" : ""}">
     <div class="n">Rung ${i + 1}${i === r.i ? " · you are here" : ""}</div><h3>${esc(k.name)}</h3><div class="pct">${esc(k.pct)}</div><p>${esc(k.can)}</p>
     ${k.needs.length ? `<ul>${k.needs.map(n => `<li class="${need(n, d) ? "ok" : ""}">${esc(n.label)}</li>`).join("")}</ul>` : ""}</li>`).join("");
@@ -591,6 +592,7 @@ function benchHTML(s) {
   const recipe = C.recipes.find(r => r.station === s.id);
   const vids = C.videos.filter(v => (v.stations || []).includes(s.id)).slice(0, 3);
   const lessons = C.lessons.filter(l => l.station === s.id);
+  const ups = C.upgrades.items.filter(u => u.station === s.id);
   const idx = C.stations.indexOf(s), prev = C.stations[(idx - 1 + C.stations.length) % C.stations.length], next = C.stations[(idx + 1) % C.stations.length];
   const t = d.stamps[s.id] || {};
   const lens = d.lens || "read";
@@ -605,6 +607,7 @@ function benchHTML(s) {
         <p class="what-quick">${esc(s.quick)}</p>
         <details class="deep"><summary>Go deeper</summary><p>${esc(s.deep)}</p>${subs.length ? `<p>Sub-benches: ${subs.map(x => `<button class="link" data-bench="${x.id}">${esc(x.name)}</button>`).join(", ")}.</p>` : ""}</details>
       </section>
+      ${ups.length ? `<section class="blk nu-blk" data-k="new" aria-labelledby="nu-h"><h3 id="nu-h"><span class="num">NEW THIS MONTH</span> ${esc(C.upgrades.month)}</h3>${ups.map(nuCard).join("")}</section>` : ""}
       <section class="blk" data-k="watch" aria-labelledby="v-h"><h3 id="v-h"><span class="num">WATCH</span> ${clip ? "The Lab Director" : "Watch it done"}</h3>
         ${clip ? `<p class="sub">${esc(clip.title)} · ${Math.round(clip.duration)} seconds · captions on. She's an AI video avatar made for this workshop.</p>${videoHTML(clip)}` : `<p class="sub">The Director visits four benches each week. Until she's here, these reels from the family's Treasure Chest show it done.</p>`}
         ${vids.length ? `<div class="reels" style="margin-top:14px">${vids.map(reelCard).join("")}</div>` : ""}
@@ -635,6 +638,31 @@ function benchHTML(s) {
       <div class="blk"><h4>Pair build</h4><p style="color:var(--muted);margin:0;font-size:.92rem">Doing this with someone? One drives Claude, one inspects, then swap. Both of you stamp.</p></div>
     </aside>
   </div>`;
+}
+function nuCard(u) {
+  const src = u.source && safeUrl(u.source.url);
+  const art = u.art && /^img\/nov\/[a-z0-9-]+\.svg$/.test(u.art.src || "") ? `<img class="nu-art" src="${esc(u.art.src)}" alt="${esc(u.art.alt || "")}" loading="lazy" width="560" height="300">` : "";
+  return `<article class="nu-card">
+    ${u.tag ? `<p class="nu-tag">${esc(u.tag)}</p>` : ""}<h4>${esc(u.title)}</h4>
+    ${art}
+    ${(u.body || []).map(p => `<p>${esc(p)}</p>`).join("")}
+    ${u.steps && u.steps.length ? `<ol class="nu-steps">${u.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${u.tryIt ? `<p class="nu-try">${esc(u.tryIt.lead || "Try it")}</p><div class="prompt-box">${markBrackets(u.tryIt.prompt)}<div class="acts"><button class="btn small ghost" data-copy="${esc(u.tryIt.prompt)}">Copy</button><a class="btn small primary" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ↗</a></div></div>` : ""}
+    ${u.careful ? `<p class="nu-careful"><b>Careful:</b> ${esc(u.careful)}</p>` : ""}
+    ${u.availability ? `<p class="nu-avail">${esc(u.availability)}</p>` : ""}
+    ${src ? `<p class="nu-src">From Anthropic: <a href="${esc(src)}" target="_blank" rel="noopener">${esc(u.source.title)}<span class="sr"> (opens in a new tab)</span></a></p>` : ""}
+  </article>`;
+}
+function renderCapstones() {
+  const el = $("#capstones"), k = C.upgrades.capstones;
+  if (!el) return;
+  if (!k || !(k.stacks || []).length) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<p class="eyebrow">${esc(k.eyebrow || "")}</p><h3>${esc(k.title)}</h3><p class="nu-intro">${esc(k.intro || "")}</p>
+    <div class="cap-grid">${k.stacks.map(x => `<article class="cap-card"><h4>${esc(x.name)}</h4><p class="cap-uses">${(x.uses || []).map(id => { const b = st(id); return b ? `<button class="link" data-bench="${esc(id)}">${esc(b.name)}</button>` : ""; }).filter(Boolean).join(" + ")}</p><p>${esc(x.body)}</p>
+      ${x.prompt ? `<div class="prompt-box">${markBrackets(x.prompt)}<div class="acts"><button class="btn small ghost" data-copy="${esc(x.prompt)}">Copy</button><a class="btn small primary" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude ↗</a></div></div>` : ""}
+      ${x.careful ? `<p class="nu-careful"><b>Careful:</b> ${esc(x.careful)}</p>` : ""}</article>`).join("")}</div>
+    ${k.outro ? `<p class="cap-outro">${esc(k.outro)}</p>` : ""}`;
 }
 function challengePane(c) {
   if (!c) return "";

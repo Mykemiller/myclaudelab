@@ -1,0 +1,154 @@
+{
+  "about": "New this month: one card per bench for the month's biggest Claude upgrades, plus capstone stacks under the Maker Ladder. Every claim is checked on the official Anthropic page in source.url. The weekly refresh replaces month and items when a new month's upgrades are worth teaching. Art lives in img/nov/ and is our own, never copied from another site.",
+  "month": "November 2026",
+  "checked": "2026-11-30",
+  "items": [
+    {
+      "id": "2026-11-install-as-app",
+      "station": "artifacts",
+      "tag": "One new step",
+      "title": "Turn a tool you built into a desktop app",
+      "art": { "src": "img/nov/install-app.svg", "alt": "A chore tracker built in a chat becomes its own app icon on the desktop." },
+      "body": [
+        "Built a little tool you keep going back to? In the Claude app for Mac or Windows, you can now install it as its own app, with an icon and a window of its own, so you stop hunting through old chats for it.",
+        "When you edit the artifact in Claude, the installed app updates itself."
+      ],
+      "steps": [
+        "Build the tool in a chat, like a chore tracker or a price calculator.",
+        "Open the Share menu on the artifact.",
+        "Choose Install as app."
+      ],
+      "careful": "An installed app can ask for extra powers, like keyboard shortcuts or full access to your computer. Only say yes to full access for an app you built yourself and understand. Claude asks again after every update.",
+      "availability": "Beta on all plans, in the desktop app for Mac and Windows only. Team plans have it on; Enterprise admins turn it on. Docs, Slides and Sheets can't be installed.",
+      "source": { "title": "Install an artifact as an app (Claude Help Center)", "url": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app" }
+    },
+    {
+      "id": "2026-11-sheets-data",
+      "station": "data",
+      "tag": "Hands-on",
+      "title": "Sheets and Claude Data: numbers you can check",
+      "art": { "src": "img/nov/budget.svg", "alt": "A household budget spreadsheet with a who-paid dropdown and a bar chart of spending by category." },
+      "body": [
+        "Claude Sheets is a real spreadsheet inside Claude. Describe what you want and Claude builds the tabs, formulas and dropdowns, and you can see which cells it changed.",
+        "Claude Data is the bigger sibling for a business: connect a data source like a warehouse or CRM, ask a question in plain words, and get a dashboard where every chart shows its query and when it last refreshed."
+      ],
+      "tryIt": {
+        "lead": "Try it: a household budget in a Sheet",
+        "prompt": "Make me a Claude Sheet for our monthly household budget. Columns: category, amount, who paid (a dropdown with [names]), and date. Add a total, and a bar chart of spending by category. Use these categories: [groceries, utilities, gas, fun]."
+      },
+      "careful": "Click a total and read its formula before you trust it. Sheets can't pull live data from your other apps yet, so type or import the numbers.",
+      "availability": "Sheets is in beta on paid plans, on web, desktop, iPhone and Android. Claude Data is generally available on paid plans and needs a data connector.",
+      "source": { "title": "Get started with Claude Sheets (Claude Help Center)", "url": "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets" }
+    },
+    {
+      "id": "2026-11-whiteboards",
+      "station": "designs",
+      "tag": "New",
+      "title": "Whiteboards: from brain dump to plan",
+      "art": { "src": "img/nov/clusters.svg", "alt": "Scattered trip ideas on sticky notes get sorted into three groups: things to do, where to stay, getting there." },
+      "body": [
+        "Claude Whiteboards is a shared board where Claude does the tidying. Dump in messy ideas and Claude groups related ones, puts steps in order and connects the ones that depend on each other.",
+        "When the groups look right, ask it to turn the board into a plan."
+      ],
+      "tryIt": {
+        "lead": "Try it: a family trip",
+        "prompt": "Start a Claude Whiteboard for our [summer] trip. Here are our ideas, in no order: [hot springs, rent a cabin, cheap flights, visit Grandma, kayak day, road trip instead?]. Group them by theme, then turn the board into a plan with dates."
+      },
+      "careful": "Claude's groups are a first guess. Move a note that landed in the wrong group before you ask for the plan.",
+      "availability": "Beta on all paid plans, on web, desktop and mobile. Team plans have it on; Enterprise admins turn it on.",
+      "source": { "title": "Get started with Claude Whiteboards (Claude Help Center)", "url": "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards" }
+    },
+    {
+      "id": "2026-11-ask-before-acting",
+      "station": "connectors",
+      "tag": "Safety",
+      "title": "Connectors can now stop and ask you first",
+      "art": { "src": "img/nov/ask-first.svg", "alt": "An email connector pauses and asks: this will email 1,240 people and can't be unsent, send it now?" },
+      "body": [
+        "A connector can now pause Claude and ask you a question through a small form, like \"This will email 1,240 people. Send it now?\" That's your moment to check before anything happens in your real accounts.",
+        "Two other upgrades came with it: a connector can run a long job in the background while you keep chatting, and some connectors now bring their own skill, so Claude uses that app the right way."
+      ],
+      "steps": [
+        "Read the whole question, not just the button.",
+        "Check who or what it will touch: how many people, which records, what it costs.",
+        "If you're not sure, say no and ask Claude what would happen."
+      ],
+      "careful": "A yes in that form is the same as doing it yourself. Emails can't be unsent and deleted records may not come back.",
+      "availability": "Ask-first forms and background jobs: generally available on Pro, Max and Ultra, rolling out to Team and Enterprise. Connector skills: public beta.",
+      "source": { "title": "Skills over MCP, tasks and more (Claude)", "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" }
+    },
+    {
+      "id": "2026-11-fable-advisor",
+      "station": "models",
+      "tag": "Claude Code",
+      "title": "The contractor calls the architect",
+      "art": { "src": "img/nov/advisor.svg", "alt": "A faster model does the work and calls the top model for advice on hard decisions." },
+      "body": [
+        "Picture a sharp contractor who phones the senior architect before knocking down a wall. In Claude Code, a faster model like Opus 5.5 does the work, and Fable 5.2, Anthropic's top model, can sit in as the advisor it checks with on the hard calls.",
+        "You get top-tier judgment where it matters without paying top-tier prices for every line. Anthropic's own advice: start most work on Opus 5.5 and bring in Fable when a task really needs it."
+      ],
+      "tryIt": {
+        "lead": "Try it in Claude Code",
+        "prompt": "/advisor fable"
+      },
+      "careful": "The advisor has to rank at or above your main model. On some plans Fable uses usage credits, and Claude Code will point you to /model fable first to accept that.",
+      "availability": "Experimental, in Claude Code with Anthropic's own API.",
+      "source": { "title": "Use an advisor model (Claude Code docs)", "url": "https://code.claude.com/docs/en/advisor" }
+    },
+    {
+      "id": "2026-11-code-mode-ship",
+      "station": "mods",
+      "tag": "Advanced",
+      "title": "Code Mode and /ship: fewer steps, safer finish",
+      "body": [
+        "Code Mode lets Claude Code write one small script that runs a dozen steps at once, instead of one command at a time. It's experimental and off by default: start Claude Code in a terminal with CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1, and press Ctrl+O to see the script it wrote. Your permission rules still apply to every step.",
+        "/ship takes finished work to a pull request: it opens the pull request, reviews the change, then watches it for up to seven days, fixing failing checks, conflicts and review comments. You still click merge. Already have a pull request open? /steward does just the watching."
+      ],
+      "steps": [
+        "Run git status first, so you know exactly what's about to be committed.",
+        "Open each changed file you don't recognize.",
+        "Then type /ship."
+      ],
+      "careful": "/ship only spots secret files by their name, like .env. A password pasted into an ordinary file could get pushed, so look inside your files yourself.",
+      "availability": "Both run in Claude Code in a terminal, not in cloud sessions. /ship needs a GitHub project and the GitHub command line tool signed in.",
+      "source": { "title": "Ship a change with /ship (Claude Code docs)", "url": "https://code.claude.com/docs/en/ship-command" }
+    }
+  ],
+  "capstones": {
+    "eyebrow": "Capstone challenges",
+    "title": "Stack the new tools",
+    "intro": "Each upgrade is useful alone. Stacked, they become a way of working. Pick one stack once you've stamped its benches.",
+    "stacks": [
+      {
+        "name": "Build once, use daily",
+        "uses": ["data", "artifacts"],
+        "body": "Get the numbers right in a Sheet first, then have Claude rebuild it as a tool and install it as an app. Sheets themselves can't be installed, so ask for a standalone version.",
+        "prompt": "My Sheet [name] works the way I want. Rebuild it as a standalone artifact with the same inputs and totals, so I can install it as an app."
+      },
+      {
+        "name": "Board to tracker",
+        "uses": ["designs", "data"],
+        "body": "Sort a messy plan on a Whiteboard, turn it into a plan, then into a Sheet with owners, dates and checkboxes. You finish with a tracker, not a to-do list to write later.",
+        "prompt": "Take the plan from my Whiteboard [name] and make a Claude Sheet with one row per task: owner, due date, a done checkbox, and color for anything overdue."
+      },
+      {
+        "name": "Safe automation",
+        "uses": ["connectors", "artifacts"],
+        "body": "Installed apps can use your connectors, and connectors can now stop and ask before anything costly or permanent. Build a small app that does real work, and make sure it asks first.",
+        "careful": "Only give an app full computer access if you built it and know what it does."
+      },
+      {
+        "name": "The developer's stack",
+        "uses": ["models", "mods"],
+        "body": "Opus 5.5 does the coding with Fable as advisor on the plan and the tricky calls, Code Mode handles the bulk edits, and /ship opens the pull request and keeps it green."
+      },
+      {
+        "name": "The monthly mirror",
+        "uses": ["skills", "projects"],
+        "body": "Your monthly recap shows the topics you spent time on and when you use Claude. Anything that repeats every month is a candidate for an app, a Sheet template or a skill. Find it in Settings, under Reflect, with memory turned on.",
+        "prompt": "Here is my Claude monthly recap: [paste it]. Based on it, what three things should I set up next month to save the most time? For each, say whether it should be a skill, a Sheet template or an installed app."
+      }
+    ],
+    "outro": "The Upgrade Hub card below keeps the loop going: new tools come in, you pick what to try, and the recap shows what stuck."
+  }
+}
