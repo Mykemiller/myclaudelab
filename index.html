@@ -19,6 +19,11 @@
   (function(){ var p=null; try{ p=localStorage.getItem("cw:motion"); }catch(e){}
     if (p==="reduce" || (p!=="full" && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("reduce"); })();
 </script>
+<!-- Vercel Web Analytics (turned on in the Vercel dashboard). /_vercel is outside the sign-in gate (middleware.js matcher). -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a class="skip" href="#hall">Skip the walk-in</a>
