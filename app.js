@@ -477,11 +477,11 @@ function renderCatalog() {
   $("#moreLessons").hidden = ls.length <= 6 || allLessons;
   $("#reels").innerHTML = C.videos.map(v => reelCard(v)).join("");
 }
-const reelCard = v => `<button class="reel" data-yt="${esc(v.id)}"><span class="th" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v.yt)}/mqdefault.jpg')"></span><span class="tx"><b>${esc(v.short)}</b><span>${esc(v.channel)} · ${esc(v.len)}</span></span></button>`;
+const reelCard = v => `<button class="reel" data-yt="${esc(v.id)}"><span class="th" style="background-image:url('https://i.ytimg.com/vi/${encodeURIComponent(v.yt)}/mqdefault.jpg')"></span><span class="tx"><b>${esc(v.short)}</b><span>${esc(v.channel)}${v.len ? ` · ${esc(v.len)}` : ""}</span></span></button>`;
 function openReel(id) {
   const v = C.videos.find(x => x.id === id); if (!v) return;
   $("#ytFrame").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?rel=0&modestbranding=1&playsinline=1&autoplay=1&cc_load_policy=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  $("#ytH").textContent = v.title; $("#ytSub").textContent = `${v.channel} · ${v.len}`;
+  $("#ytH").textContent = v.title; $("#ytSub").textContent = v.len ? `${v.channel} · ${v.len}` : v.channel;
   const n = $("#ytNotes"); if (safeUrl(v.notes)) { n.href = v.notes; n.hidden = false; } else n.hidden = true;
   $("#ytTake").innerHTML = `<p style="margin:0 0 6px">${esc(v.sum || "")}</p>${v.take ? `<ul style="margin:0;padding-left:18px">${v.take.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`;
   const dd = D(); if (dd && v.stations && v.stations[0]) { dd.visited[v.stations[0]] = Date.now(); save(); }

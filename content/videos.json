@@ -2,6 +2,17 @@
   "about": "Replay Theater: tip videos from the YouTube Tip Treasure Chest (Notion). stations[0] is the main station. Weekly runs may append.",
   "videos": [
     {
+      "id": "v-whiteboard",
+      "yt": "kwNCTeLKJQ8",
+      "short": "Whiteboard explainers, turned into a skill",
+      "title": "How to Create Whiteboard Explainer Videos With Claude (Turned into a Free Skill)",
+      "channel": "Shaz Mathew",
+      "stations": [
+        "skills"
+      ],
+      "sum": "Shaz Mathew shows how to get whiteboard-style animated explainer videos out of Claude from a single text prompt, with no drawing or design software, and packages the method as a free skill you can reuse."
+    },
+    {
       "id": "v-concepts",
       "yt": "tcb5q_6jwvY",
       "short": "Every Claude concept, explained",
