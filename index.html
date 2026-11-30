@@ -19,11 +19,12 @@
   (function(){ var p=null; try{ p=localStorage.getItem("cw:motion"); }catch(e){}
     if (p==="reduce" || (p!=="full" && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("reduce"); })();
 </script>
-<!-- Vercel Web Analytics (turned on in the Vercel dashboard). /_vercel is outside the sign-in gate (middleware.js matcher). -->
+<!-- Vercel Web Analytics (turned on in the Vercel dashboard). /_vercel is outside the sign-in gate (middleware.js matcher).
+     Auto-tracking is off: app.js reports one page view per bench, because benches live in #/bench/<id> links. -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
 </head>
 <body>
 <a class="skip" href="#hall">Skip the walk-in</a>

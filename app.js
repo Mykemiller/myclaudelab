@@ -689,6 +689,7 @@ function openBench(id, push = true, keepTier = false) {
   const dd = D(); if (dd) { dd.visited[s.id] = Date.now(); save(); }
   $$("#benchInner video").forEach(wireVideo);
   if (push && location.hash !== "#/bench/" + id) history.pushState({ bench: id }, "", "#/bench/" + id);
+  pageview("/bench/" + s.id, "/bench/[id]");
   setTimeout(() => { const h = $("#benchTitle"); h && h.focus({ preventScroll: true }); }, 60);
 }
 function closeBench(push = true) {
@@ -697,6 +698,7 @@ function closeBench(push = true) {
   b.classList.remove("open"); document.body.style.overflow = "";
   setTimeout(() => { if (!b.classList.contains("open")) b.hidden = true; }, 460);
   curBench = null; renderAll();
+  pageview("/");
   if (push && location.hash.startsWith("#/bench/")) history.pushState({}, "", "#hall");
   const back = lastFocus && lastFocus.isConnected ? lastFocus : lastFocusSel ? $(lastFocusSel) : null;
   if (back && back.focus) back.focus({ preventScroll: true }); else $("#hall").scrollIntoView();
@@ -822,6 +824,15 @@ function onSubmit(e) {
   }
 }
 
+/* ---------------- analytics ---------------- */
+// Vercel Web Analytics counts each bench as its own page (/bench/<id>), so the Director can see which benches get visits.
+// Only the bench id is sent: no names, emails or progress.
+let lastView = "";
+function pageview(path, route = path) {
+  if (path === lastView) return; lastView = path;
+  try { window.va && window.va("pageview", { route, path }); } catch (e) {}
+}
+
 /* ---------------- routing ---------------- */
 function route() {
   if (/^#\/office/.test(location.hash)) { openOffice(); return; }
@@ -867,6 +878,7 @@ async function start() {
   ACCT = acct; adoptAccount();
   $("#officeLink").hidden = !isDirector();
   renderAll(); initReveal(); route();
+  if (!curBench) pageview("/");
   if (offerClaim()) openJoin();
   // returning learners skip straight past the walk-in to the desk; first-timers get the entrance
   if (!reduce()) intro.reset();
