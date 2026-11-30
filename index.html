@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/workshop-flythrough-poster.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/v2/door.webp" imagesrcset="img/v2/door-s.webp 720w, img/v2/door.webp 1536w" imagesizes="100vw">
 <link rel="stylesheet" href="styles.css">
 <script>
@@ -44,13 +45,13 @@
   <div class="stage" id="stage">
     <!-- full-motion entrance: plays first, then carries you into the hall -->
     <div class="fly" id="fly">
-      <video id="flyVid" autoplay muted playsinline preload="metadata" poster="img/workshop-flythrough-poster.webp" aria-label="A 48-second flythrough of the Curiosity Workshop: from the balcony over the round map table, past the Model Garage, the Artifact Studio, the Skills Workbench and the connector switchboard, then back to the hall with the words Pick a bench, start anywhere.">
+      <video id="flyVid" muted playsinline preload="auto" poster="img/workshop-flythrough-poster.webp" aria-label="A 48-second flythrough of the Curiosity Workshop: from the balcony over the round map table, past the Model Garage, the Artifact Studio, the Skills Workbench and the connector switchboard, then back to the hall with the words Pick a bench, start anywhere.">
         <source src="img/workshop-flythrough.webm" type="video/webm">
         <source src="img/workshop-flythrough.mp4" type="video/mp4">
       </video>
-      <script>if (document.documentElement.classList.contains("reduce")) { var fv = document.getElementById("flyVid"); fv.removeAttribute("autoplay"); fv.autoplay = false; }</script>
+      <img class="fly-poster" src="img/workshop-flythrough-poster.webp" alt="" aria-hidden="true" fetchpriority="high">
       <button class="fly-play" id="flyPlay" hidden aria-label="Play the flythrough"><span aria-hidden="true">▶</span></button>
-      <button class="fly-sound" id="flySound" aria-pressed="false"><span aria-hidden="true">🔇</span> <span class="t">Sound off</span></button>
+      <button class="fly-sound" id="flySound" aria-pressed="true"><span aria-hidden="true">🔊</span> <span class="t">Sound on</span></button>
       <button class="fly-skip" id="flySkip">Skip intro ↓</button>
     </div>
     <div class="layer l-door" data-l="door"><img src="img/v2/door.webp" srcset="img/v2/door-s.webp 720w, img/v2/door.webp 1536w" sizes="100vw" alt="Dusk on a wet cobbled lane: tall oak doors glowing with warm light under a painted sign, The Curiosity Workshop." fetchpriority="high"></div>
