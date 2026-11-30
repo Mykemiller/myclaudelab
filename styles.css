@@ -501,3 +501,33 @@ html.reduce .ku-card.ku-flipped .ku-back{visibility:visible}
 @keyframes askPulse{0%{box-shadow:0 0 0 0 rgba(236,201,119,.45)}70%{box-shadow:0 0 0 12px rgba(236,201,119,0)}100%{box-shadow:0 0 0 0 rgba(236,201,119,0)}}
 html.reduce .fly video{opacity:1;transition:none}
 html.reduce .fly-sound.ask{animation:none}
+
+/* November upgrades: "New this month" cards on benches, and capstone stacks under the Maker Ladder (nu- / cap- names only) */
+.flow>[data-k="new"]{order:1}
+.nu-blk{border-color:rgba(201,162,75,.35)}
+.nu-card{background:rgba(12,10,8,.35);border:1px solid var(--line);border-radius:var(--r);padding:16px clamp(14px,2.4vw,20px);margin-top:14px}
+.nu-card:first-of-type{margin-top:10px}
+.nu-card h4{font-family:var(--serif);font-weight:500;font-size:1.22rem;line-height:1.3;margin:0 0 10px;color:var(--text)}
+.nu-card p,.nu-card li{color:var(--text);overflow-wrap:anywhere}
+.nu-card .nu-tag{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--brass-2);border-radius:999px;padding:2px 9px;margin:0 0 8px;font-weight:600;overflow-wrap:normal}
+.nu-art{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:4px 0 14px;background:var(--ink-2)}
+.nu-steps{margin:4px 0 12px;padding-left:1.4em;color:var(--text)}
+.nu-steps li{margin:4px 0}
+.nu-card .nu-try{font-weight:600;margin:14px 0 8px}
+.nu-card .nu-careful,.cap-card .nu-careful{background:rgba(226,129,63,.12);border-left:3px solid var(--ember);border-radius:8px;padding:9px 12px;margin:12px 0 0;font-size:.95rem;color:var(--text)}
+.nu-careful b{color:#ffcfa6}
+.nu-card .nu-avail{color:var(--muted);font-size:.88rem;margin:12px 0 0}
+.nu-card .nu-src{color:var(--muted);font-size:.88rem;margin:6px 0 0}
+.nu-src a{color:var(--brass-2)}
+.cap-panel{margin-top:18px}
+.cap-panel h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:4px 0 6px}
+.cap-panel .nu-intro{color:var(--muted);margin:0 0 14px}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cap-card{background:rgba(12,10,8,.35);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cap-card h4{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0}
+.cap-card p{margin:0;overflow-wrap:anywhere}
+.cap-uses{font-size:.88rem;color:var(--muted)}
+.cap-uses .link{color:var(--brass-2)}
+.cap-card .prompt-box{margin-top:4px}
+.cap-outro{color:var(--muted);margin:14px 0 0}
+@media (max-width:520px){.cap-grid{grid-template-columns:1fr}}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="A small tool built in Claude becomes an app icon on the desktop">
+<rect width="560" height="300" fill="#15110d"/>
+<g font-family="Avenir Next, Segoe UI, system-ui, sans-serif">
+<rect x="28" y="34" width="250" height="196" rx="14" fill="#1e1913" stroke="rgba(239,230,212,.18)"/>
+<circle cx="48" cy="54" r="5" fill="#c76b72"/><circle cx="64" cy="54" r="5" fill="#e2a44f"/><circle cx="80" cy="54" r="5" fill="#7fae6a"/>
+<text x="46" y="92" fill="#efe6d4" font-size="15" font-weight="600">Chore tracker</text>
+<g fill="none" stroke="#c9a24b" stroke-width="2"><rect x="46" y="108" width="14" height="14" rx="3"/><rect x="46" y="138" width="14" height="14" rx="3"/><rect x="46" y="168" width="14" height="14" rx="3"/></g>
+<path d="M49 115l4 4 7-8" stroke="#7fae6a" stroke-width="2.4" fill="none"/>
+<g fill="#b8ac95" font-size="13"><text x="70" y="120">Feed the cat</text><text x="70" y="150">Recycling out</text><text x="70" y="180">Water plants</text></g>
+<rect x="166" y="194" width="96" height="24" rx="12" fill="#c9a24b"/><text x="214" y="211" fill="#0c0a08" font-size="12" font-weight="700" text-anchor="middle">Install as app</text>
+<path d="M298 132h86" stroke="#ecc977" stroke-width="3" stroke-dasharray="6 6"/><path d="M380 122l14 10-14 10z" fill="#ecc977"/>
+<rect x="404" y="70" width="128" height="128" rx="30" fill="#2a231b" stroke="#c9a24b" stroke-width="2"/>
+<g fill="none" stroke="#ecc977" stroke-width="3"><rect x="438" y="104" width="22" height="22" rx="5"/><rect x="438" y="138" width="22" height="22" rx="5"/></g>
+<path d="M442 115l5 5 9-10" stroke="#7fae6a" stroke-width="3" fill="none"/>
+<path d="M470 115h34M470 149h26" stroke="#b8ac95" stroke-width="3" stroke-linecap="round"/>
+<text x="468" y="226" fill="#efe6d4" font-size="14" text-anchor="middle">Its own app icon</text>
+<text x="153" y="262" fill="#b8ac95" font-size="13" text-anchor="middle">Built in a chat</text>
+<rect x="0" y="276" width="560" height="24" fill="#0c0a08"/>
+</g></svg>
