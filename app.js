@@ -69,7 +69,7 @@ function adoptAccount() {
   if (!ACCT) return;
   const id = acctId();
   let l = S.learners.find(x => x.id === id);
-  if (!l) { l = { id, name: ACCT.name, color: COLORS[S.learners.length % COLORS.length] }; S.learners.push(l); S.data[id] = Object.assign(blankLearner(), { seenWalk: true }); }
+  if (!l) { l = { id, name: ACCT.name, color: COLORS[S.learners.length % COLORS.length] }; S.learners.push(l); S.data[id] = blankLearner(); }
   l.name = ACCT.name; S.current = id; S.claimed = S.claimed || {}; save();
 }
 const unclaimed = () => S.learners.filter(x => !String(x.id).startsWith("u:"));
@@ -238,13 +238,41 @@ const walk = (() => {
 // Plays once over the walk-in, then moves into the hall the way "Skip to the hall" does.
 // Calm motion: no autoplay; the poster waits behind a play button.
 const intro = (() => {
-  let fly, v, play, replayBtn, soundBtn, done = false, pending = false;
+  let fly, v, play, replayBtn, soundBtn, done = false, pending = false, armed = false, decided = false;
   const near = () => scrollY < innerHeight * 0.15;
   const enterRoom = () => $("#hall").scrollIntoView({ behavior: reduce() ? "auto" : "smooth" });
   const showPlay = (on, label) => { play.hidden = !on; if (label) play.setAttribute("aria-label", label); };
-  // the soundtrack is muxed into the video; browsers only allow sound after a tap, so it starts muted
-  function setSound(on) { v.muted = !on; soundBtn.setAttribute("aria-pressed", on); soundBtn.firstElementChild.textContent = on ? "🔊" : "🔇"; $(".t", soundBtn).textContent = on ? "Sound on" : "Sound off"; }
-  function tryPlay() { const p = v.play(); if (p && p.catch) p.catch(() => showPlay(true, "Play the flythrough")); }
+  // Sound is on unless this visitor turned it off before (remembered in this browser).
+  const wantSound = () => { try { return localStorage.getItem("cw:sound") !== "off"; } catch (e) { return true; } };
+  const keepSound = on => { try { localStorage.setItem("cw:sound", on ? "on" : "off"); } catch (e) {} };
+  function showSound(on) { soundBtn.setAttribute("aria-pressed", on); soundBtn.firstElementChild.textContent = on ? "🔊" : "🔇"; $(".t", soundBtn).textContent = on ? "Sound on" : "Sound off"; soundBtn.classList.remove("ask"); }
+  function setSound(on) { v.muted = !on; showSound(on); }
+  // Browsers may refuse sound until the visitor taps this page. Then play muted, ask for a tap,
+  // and turn the sound up on the first tap or key press anywhere.
+  function armUnmute() {
+    if (armed) return; armed = true;
+    soundBtn.classList.add("ask"); $(".t", soundBtn).textContent = "Tap for sound";
+    const go = e => { if (e.target && e.target.closest && e.target.closest("#flySound")) return; off(); if (wantSound() && !done) { setSound(true); if (v.paused) v.play().catch(() => {}); } };
+    const off = () => { armed = false; ["pointerdown", "keydown", "touchstart"].forEach(t => removeEventListener(t, go, true)); };
+    ["pointerdown", "keydown", "touchstart"].forEach(t => addEventListener(t, go, true));
+  }
+  function tryPlay() {
+    const sound = wantSound();
+    v.muted = !sound;
+    const p = v.play();
+    if (!p || !p.then) { showSound(!v.muted); return; }
+    p.then(() => showSound(!v.muted)).catch(() => {
+      if (!sound) { showPlay(true, "Play the flythrough"); return; }
+      v.muted = true; showSound(false); // sound refused: play quietly and ask for a tap
+      v.play().then(armUnmute).catch(() => showPlay(true, "Play the flythrough"));
+    });
+  }
+  // Start only once enough of the film has arrived to play through, so the first seconds don't stall.
+  function whenReady(fn) {
+    if (v.readyState >= 4) { fn(); return; }
+    let fired = false; const once = () => { if (fired) return; fired = true; v.removeEventListener("canplaythrough", once); fn(); };
+    v.addEventListener("canplaythrough", once); setTimeout(once, 6000);
+  }
   function rewind() { try { v.currentTime = 0; } catch (e) {} }
   function dismiss() { done = true; pending = false; v.pause(); fly.classList.add("done"); replayBtn.hidden = reduce(); }
   function park() { v.pause(); v.controls = false; showPlay(true, "Replay the flythrough"); }
@@ -252,29 +280,38 @@ const intro = (() => {
   function begin() { done = false; pending = false; fly.classList.remove("done"); replayBtn.hidden = true; showPlay(false); rewind(); tryPlay(); }
   function replay() { if (reduce()) { begin(); return; } done = false; pending = true; fly.classList.remove("done"); replayBtn.hidden = true; scrollTo({ top: 0, behavior: "instant" }); if (near()) begin(); }
   function onScroll() {
-    if (reduce()) return;
+    if (reduce() || !decided) return;
     if (pending) { if (near()) begin(); return; }
     if (!done && !near()) dismiss(); // scrolling on means the visitor chose the photo tour
   }
+  // Decide what the entrance does. Called once the account is known, so a returning visitor never
+  // sees the film start and then vanish, and a first-time visitor isn't pulled away from it.
   function reset() {
+    decided = true;
     v.pause(); v.controls = false; pending = false; done = false; fly.classList.remove("done"); replayBtn.hidden = true;
     if (reduce()) { v.autoplay = false; showPlay(true, "Play the flythrough"); return; }
     showPlay(false);
     const d = D(), deepLink = location.hash && location.hash !== "#walkin";
-    if ((d && d.seenWalk && !location.hash) || deepLink || !near()) { v.autoplay = false; dismiss(); } else { v.autoplay = true; tryPlay(); }
+    if ((d && d.seenWalk && !location.hash) || deepLink || !near()) { dismiss(); return; }
+    whenReady(() => { if (!done && near()) tryPlay(); });
   }
   function start() {
     fly = $("#fly"); v = $("#flyVid"); play = $("#flyPlay"); replayBtn = $("#flyReplay"); soundBtn = $("#flySound");
     if (!fly || !v) return;
+    showSound(wantSound());
     v.addEventListener("ended", leave);
-    v.addEventListener("playing", () => showPlay(false));
-    play.addEventListener("click", () => { if (reduce()) v.controls = true; setSound(true); if (v.ended) rewind(); done = false; fly.classList.remove("done"); showPlay(false); tryPlay(); });
+    v.addEventListener("playing", () => { showPlay(false); fly.classList.add("rolling"); });
+    play.addEventListener("click", () => { if (reduce()) v.controls = true; keepSound(true); setSound(true); if (v.ended) rewind(); done = false; fly.classList.remove("done"); showPlay(false); v.play().catch(() => showPlay(true, "Play the flythrough")); });
     $("#flySkip").addEventListener("click", leave);
-    soundBtn.addEventListener("click", () => { setSound(v.muted); if (v.paused && !done) tryPlay(); });
-    v.addEventListener("volumechange", () => { if ((soundBtn.getAttribute("aria-pressed") === "true") === v.muted) setSound(!v.muted); });
+    soundBtn.addEventListener("click", () => {
+      const on = soundBtn.classList.contains("ask") ? true : v.muted; // "Tap for sound" turns it on
+      keepSound(on); setSound(on); if (v.paused && !done) v.play().catch(() => {});
+    });
+    v.addEventListener("volumechange", () => { if (!soundBtn.classList.contains("ask") && (soundBtn.getAttribute("aria-pressed") === "true") === v.muted) showSound(!v.muted); });
     replayBtn.addEventListener("click", replay);
     addEventListener("scroll", onScroll, { passive: true });
-    reset();
+    if (reduce()) reset(); // calm motion waits behind the play button either way
+    setTimeout(() => { if (!decided) reset(); }, 8000); // if the account check never answers, still open the door
   }
   return { start, reset: () => v && reset() };
 })();
@@ -803,7 +840,8 @@ async function start() {
   $("#officeLink").hidden = !isDirector();
   renderAll(); initReveal(); route();
   if (offerClaim()) openJoin();
-  // returning learners skip straight past the walk-in to the desk
+  // returning learners skip straight past the walk-in to the desk; first-timers get the entrance
+  if (!reduce()) intro.reset();
   const d = D();
   if (d && d.seenWalk && !location.hash) $("#desk").scrollIntoView();
   if (d && !d.seenWalk) { d.seenWalk = true; save(); }
