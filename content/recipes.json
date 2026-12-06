@@ -137,6 +137,23 @@
         "title": "Why do AI models hallucinate? (Claude Academy)",
         "url": "https://academy.claude.com/tutorials/why-do-ai-models-hallucinate"
       }
+    },
+    {
+      "id": "2026-12-05-project-instructions",
+      "date": "2026-12-05",
+      "station": "projects",
+      "title": "Have Claude draft your project instructions",
+      "ingredients": [
+        "A project you use again and again",
+        "Who the answers are for",
+        "The tone and format you like"
+      ],
+      "method": "I'm setting up a Claude project for [what the project is for, like planning our family meals]. Write short project instructions I can paste in. Say who the answers are for ([who, like two adults and a picky 9-year-old]), the tone I want ([tone, like friendly and brief]), the format I like ([format, like a list with a shopping list at the end]), and anything Claude should always or never do ([rules, like no shellfish]). Keep it under 150 words.",
+      "notes": "Paste the result into Set project instructions and save it. Claude then follows those instructions in every chat in that project. Claude can't see a project's name or description, so put anything important in the instructions or the project knowledge. Chats in a project don't share what was said unless you add it to the project knowledge. Projects work on every plan; free accounts can make up to five.",
+      "source": {
+        "title": "How can I create and manage projects? (Claude Help Center)",
+        "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+      }
     }
   ]
 }
