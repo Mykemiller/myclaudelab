@@ -108,6 +108,18 @@
         "title": "Get started with Claude Motion (Claude Help Center)",
         "url": "https://support.claude.com/en/articles/17454997-get-started-with-claude-motion"
       }
+    },
+    {
+      "id": "2026-12-05-what-are-skills",
+      "date": "2026-12-05",
+      "station": "skills",
+      "title": "Skills: know-how Claude picks up only when it needs it",
+      "body": "A skill is a folder of instructions, and sometimes scripts and files, that teaches Claude how to do one kind of task the same way every time, like making a document in your family's style or turning meeting notes into a tidy list. Claude doesn't carry every skill around. When you ask for something, it looks at the skills you have and loads only the ones that fit, so it doesn't get cluttered. That's how skills differ from their cousins: project knowledge is always loaded in that project, custom instructions apply to every chat, and connectors plug Claude into your apps, while a skill is how-to know-how that switches on only when the task calls for it. Some skills come built in, like the ones for Word, Excel, PowerPoint and PDF files, and anyone can write one in plain Markdown. Skills work on every plan, including Free, but code execution has to be turned on.",
+      "tryIt": "Open Customize, then Skills, and look at which skills you already have. Then click + and Browse skills to see what else is in the directory.",
+      "source": {
+        "title": "What are skills? (Claude Help Center)",
+        "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
+      }
     }
   ]
 }
