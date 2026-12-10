@@ -154,6 +154,23 @@
         "title": "How can I create and manage projects? (Claude Help Center)",
         "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
       }
+    },
+    {
+      "id": "2026-12-10-translate-a-lesson",
+      "date": "2026-12-10",
+      "station": "prompts",
+      "title": "Translate a lesson for another family",
+      "ingredients": [
+        "A lesson or how-to you want to share",
+        "The language, and where it's spoken",
+        "Who will read it"
+      ],
+      "method": "Translate this lesson from English into [the language and region, like Spanish as spoken in Mexico]. Use natural, idiomatic speech as if you were a native speaker, written for [who will read it, like grandparents who are new to computers]. After each button or menu name, keep the English name in brackets, like Settings, so they can find it on screen. If an example wouldn't make sense in [their country or culture], adapt it, and list what you changed at the end.\n\n[paste the lesson]",
+      "notes": "Anthropic's guidance on languages says that naming both the starting and the target language makes translations more reliable, and that asking for idiomatic speech \"as if it were a native speaker\" makes them sound more natural. It also says good translation needs cultural awareness, not only word-for-word swaps. If the other family's language has its own alphabet, paste their text in that script rather than spelled out in English letters. Claude is strongest in widely spoken languages and still capable in less common ones; for anything important, ask a native speaker to read it first.",
+      "source": {
+        "title": "Multilingual support (Claude Platform Docs)",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support"
+      }
     }
   ]
 }

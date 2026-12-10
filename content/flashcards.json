@@ -480,6 +480,30 @@
       "station": "motion",
       "front": "Rule of thumb for on-screen text?",
       "back": "Only a few words per screen. People watch more than they read."
+    },
+    {
+      "id": "artifacts-4",
+      "station": "artifacts",
+      "front": "What is a tab in a Claude Doc?",
+      "back": "A section of one doc, like the sections of a notebook. One doc can hold several."
+    },
+    {
+      "id": "artifacts-5",
+      "station": "artifacts",
+      "front": "How do you ask Claude to change one part of a Claude Doc?",
+      "back": "Select the text, add a comment and mention <b>@Claude</b>. It replies and makes the edit."
+    },
+    {
+      "id": "models-4",
+      "station": "models",
+      "front": "Where do you see how much Claude usage you have left?",
+      "back": "Settings, then <b>Usage</b>, under Plan usage limits."
+    },
+    {
+      "id": "models-5",
+      "station": "models",
+      "front": "What are the two usage limits on paid plans?",
+      "back": "A five-hour session that starts with your first message,<br>and a weekly limit that resets at a set time each week."
     }
   ]
 }

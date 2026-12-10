@@ -120,6 +120,30 @@
         "title": "What are skills? (Claude Help Center)",
         "url": "https://support.claude.com/en/articles/12512176-what-are-skills"
       }
+    },
+    {
+      "id": "2026-12-10-claude-docs-tabs",
+      "date": "2026-12-10",
+      "station": "artifacts",
+      "title": "Claude Docs: a notebook with tabs",
+      "body": "Claude Docs is a living document that Claude writes with you, right on the screen. Ask for a doc in any chat, or start your message with /docs, and Claude asks a few questions first, drafts it, and leaves comments explaining its choices. A doc can have more than one tab, like the sections of a notebook, so a holiday plan can keep the schedule, the packing list and the budget in one place. You can type in it yourself, or select some text, add a comment and mention @Claude to ask for a change, and your edits save on their own. A doc stays private until you press Share, the people you share it with need a Claude account, and you can export it to Word, PDF, Markdown or Google Docs. Claude Docs works on every plan, from Free to Enterprise, and long drafts count toward your plan's usage like any other work.",
+      "tryIt": "Start a message with /docs and ask for a holiday plan with the schedule, the packing list and the budget on separate tabs. Then select one line, add a comment, and ask @Claude to make it shorter.",
+      "source": {
+        "title": "Get started with Claude Docs (Claude Help Center)",
+        "url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs"
+      }
+    },
+    {
+      "id": "2026-12-10-usage-left",
+      "date": "2026-12-10",
+      "station": "models",
+      "title": "See how much usage you have left",
+      "body": "Paid Claude plans have two limits that work like a fuel gauge. One is a five-hour session that starts with your first message and refills in full five hours later. The other is a weekly limit that resets at a fixed time each week. To see where you stand, open Settings, then Usage: the Plan usage limits section shows how much of the current session you've used and how long until it resets, and when your weekly limit resets. Your chats in Claude, Claude Code and the desktop app all count toward the same limits. Long messages, big files, long conversations, web search and research, the model you pick and the effort level all use more. If you run out, you can wait for the reset, or keep going on usage credits if you've turned them on. Verified Ultra accounts don't have the five-hour session limit.",
+      "tryIt": "Open Settings, then Usage, and write down when your weekly limit resets. Next time you have three related questions, put them in one message: Anthropic says batching like that makes your usage last longer.",
+      "source": {
+        "title": "Usage limit best practices (Claude Help Center)",
+        "url": "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
+      }
     }
   ]
 }
